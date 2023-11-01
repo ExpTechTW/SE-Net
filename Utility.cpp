@@ -1,0 +1,67 @@
+#include "Utility.h"
+
+void sendDataTask(void* parameter) {
+  while (true) {
+    xSemaphoreTake(dataReady, portMAX_DELAY);
+    debugPrintData();
+    createAndSendJsonData();
+    switchDataBuffers();
+  }
+}
+
+void debugPrintData() {
+  //#if DEBUG
+  //  for (int i = 0; i < DATA_SIZE; i++) {
+  //    Serial.printf("%0.2f %0.2f %0.2f\n", currentX[i], currentY[i], currentZ[i]);
+  //  }
+  //#endif
+}
+
+void createAndSendJsonData() {
+  JsonArray xArray = globalDocData.createNestedArray("X");
+  JsonArray yArray = globalDocData.createNestedArray("Y");
+  JsonArray zArray = globalDocData.createNestedArray("Z");
+  for (int i = 0; i < DATA_SIZE; i++) {
+    xArray.add(String(currentX[i], 2));
+    yArray.add(String(currentY[i], 2));
+    zArray.add(String(currentZ[i], 2));
+  }
+
+  globalDocData["type"] = "data";
+  globalDocData["id"] = chipId;
+  globalDocData["time"] = *currentTimestamp;
+
+  String md5;
+  String dataToSend;
+  serializeJson(globalDocData, md5);
+  md5 = md5 + "-exptech-2023-11-01-" + Token;
+  globalDocData["md5"] = computeMD5(md5.c_str());
+  serializeJson(globalDocData, dataToSend);
+
+  mqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
+  backupMqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
+
+  globalDocData.clear();
+}
+
+void switchDataBuffers() {
+  if (currentX == xData1) {
+    currentX = xData2;
+    currentY = yData2;
+    currentZ = zData2;
+    currentTimestamp = &timestamp2;
+  } else {
+    currentX = xData1;
+    currentY = yData1;
+    currentZ = zData1;
+    currentTimestamp = &timestamp1;
+  }
+  currentIndex = 0;
+}
+
+int64_t now() {
+  int64_t currentMillis = millis();
+  if (currentMillis < lastMillis) overflowOffset += 0x100000000LL;
+  lastMillis = currentMillis;
+  return time_ntp + currentMillis + overflowOffset - time_local;
+}
