@@ -45,8 +45,8 @@ void initialize() {
   Serial.println("Version => " + String(Ver) + " | ID => " + String(chipId));
 #endif
   pinMode(LED_BUILTIN, OUTPUT);
-  ssid2 = NVS.getString("ssid").isEmpty() ? "wifi wifi" : NVS.getString("ssid");
-  pass2 = NVS.getString("pass").isEmpty() ? "AAH7811WEN" : NVS.getString("pass");
+  ssid2 = NVS.getString("ssid").isEmpty() ? "exptech" : NVS.getString("ssid");
+  pass2 = NVS.getString("pass").isEmpty() ? "1234567890" : NVS.getString("pass");
   Token = NVS.getString("token");
   mpu.begin();
   mpu.setAccelerometerRange(MPU6050_RANGE_2_G);
