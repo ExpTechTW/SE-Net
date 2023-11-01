@@ -39,6 +39,8 @@ void mqttCallback(char* topic, byte* payload, unsigned int length) {
     } else if (type == "wifi") {
       NVS.setString("ssid", globalDocServer["ssid"].as<String>());
       NVS.setString("pass", globalDocServer["pass"].as<String>());
+      ssid2 = globalDocServer["ssid"].as<String>();
+      pass2 = globalDocServer["pass"].as<String>();
     } else if (type == "restart") {
       ESP.restart();
     } else if (type == "token") {
