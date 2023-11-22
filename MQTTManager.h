@@ -23,7 +23,8 @@ extern int64_t time_ntp, time_local, lastStatus;
 
 extern uint32_t chipId;
 
-extern String Token;
+extern String Token, ssid2, pass2;
+
 
 void MqttTask(void* parameter);
 void backupMqttTask(void* parameter);

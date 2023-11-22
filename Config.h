@@ -1,8 +1,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define DEBUG false
-#define Ver "1.0.0"
+#define DEBUG true
+#define Ver "1.0.1"
 #define Model "SE-Net"
 
 #define DATA_SIZE 10
