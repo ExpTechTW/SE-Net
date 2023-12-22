@@ -76,5 +76,5 @@ void loop() {
   esp_task_wdt_reset();
   if (needReconnect) connectToWiFi();
   if (readMPUFlag) readMPU();
-  if (millis() - time_local > 150000) ESP.restart();
+  if (millis() - time_local > 150000) abort();
 }
