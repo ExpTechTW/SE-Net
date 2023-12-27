@@ -29,6 +29,7 @@ float AvgX, AvgY, AvgZ = 0;
 
 int64_t timestamp1 = 0, timestamp2 = 0, *currentTimestamp = &timestamp1;
 int64_t time_ntp = 0, time_local = 0, lastMillis = 0, lastStatus = 0, overflowOffset = 0;
+const char* mqttDataLast = "";
 
 uint32_t chipId = 0;
 

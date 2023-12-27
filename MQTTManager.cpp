@@ -140,8 +140,9 @@ void status() {
     md5 = md5 + "-exptech-2023-11-01-" + Token;
     globalDocStatus["md5"] = computeMD5(md5.c_str());
     serializeJson(globalDocStatus, dataToSend);
-    mqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
-    backupMqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
+    const char* mqttData = dataToSend.c_str();
+    mqttClient.publish(mqtt_topic, mqttData, true);
+    backupMqttClient.publish(mqtt_topic, mqttData, true);
     globalDocStatus.clear();
   }
 }

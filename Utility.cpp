@@ -38,8 +38,14 @@ void createAndSendJsonData() {
   globalDocData["md5"] = computeMD5(md5.c_str());
   serializeJson(globalDocData, dataToSend);
 
-  mqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
-  backupMqttClient.publish(mqtt_topic, dataToSend.c_str(), true);
+  if (strcmp(mqttDataLast, "") != 0) {
+    mqttClient.publish(mqtt_topic, mqttDataLast, true);
+    backupMqttClient.publish(mqtt_topic, mqttDataLast, true);
+  }
+
+  mqttDataLast = dataToSend.c_str();
+  mqttClient.publish(mqtt_topic, mqttDataLast, true);
+  backupMqttClient.publish(mqtt_topic, mqttDataLast, true);
 
   globalDocData.clear();
 }
