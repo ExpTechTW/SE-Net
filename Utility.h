@@ -29,8 +29,6 @@ extern float xData2[DATA_SIZE], yData2[DATA_SIZE], zData2[DATA_SIZE];
 extern int64_t *currentTimestamp, timestamp1, timestamp2;
 extern int64_t overflowOffset, time_ntp, time_local, lastMillis;
 
-extern const char *mqttDataLast;
-
 extern uint32_t chipId;
 
 extern String Token;

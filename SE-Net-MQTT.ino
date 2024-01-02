@@ -29,7 +29,6 @@ float AvgX, AvgY, AvgZ = 0;
 
 int64_t timestamp1 = 0, timestamp2 = 0, *currentTimestamp = &timestamp1;
 int64_t time_ntp = 0, time_local = 0, lastMillis = 0, lastStatus = 0, overflowOffset = 0;
-const char* mqttDataLast = "";
 
 uint32_t chipId = 0;
 
@@ -38,7 +37,7 @@ StaticJsonDocument<2048> globalDocServer;
 String Token = "", ssid2 = "", pass2 = "";
 
 void initialize() {
-  setCpuFrequencyMhz(240);
+  setCpuFrequencyMhz(200);
   for (int i = 0; i < 17; i = i + 8) chipId |= ((ESP.getEfuseMac() >> (40 - i)) & 0xff) << i;
   NVS.begin();
   Serial.begin(115200);
@@ -64,7 +63,7 @@ void initialize() {
   xTaskCreate(backupMqttTask, "BackupMqttTask", 10000, NULL, 1, NULL);
   dataReady = xSemaphoreCreateBinary();
   xTaskCreate(sendDataTask, "SendDataTask", 40000, NULL, 2, NULL);
-  esp_task_wdt_init(5, true);
+  esp_task_wdt_init(10, true);
   esp_task_wdt_add(NULL);
   WiFi.onEvent(WiFiEvent);
 }
