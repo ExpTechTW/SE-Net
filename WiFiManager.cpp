@@ -9,7 +9,7 @@ void connectToWiFi() {
       WiFi.disconnect();
       delay(100);
       WiFi.begin(ssids[attempt], passwords[attempt]);
-#ifdef DEBUG
+#if DEBUG
       Serial.println("Trying to connect to " + String(ssids[attempt]));
 #endif
 
@@ -20,7 +20,7 @@ void connectToWiFi() {
       }
 
       if (WiFi.status() == WL_CONNECTED) {
-#ifdef DEBUG
+#if DEBUG
         Serial.println("Connected to " + String(WiFi.SSID()));
 #endif
         needReconnect = false;
@@ -28,7 +28,7 @@ void connectToWiFi() {
       }
     }
   }
-#ifdef DEBUG
+#if DEBUG
   Serial.println("Failed to connect to both networks.");
 #endif
 }
@@ -37,13 +37,13 @@ void WiFiEvent(WiFiEvent_t event) {
   switch (event) {
     case SYSTEM_EVENT_STA_GOT_IP:
       digitalWrite(LED_BUILTIN, LOW);
-#ifdef DEBUG
+#if DEBUG
       Serial.println("Connected to Wi-Fi, IP address: " + WiFi.localIP().toString());
 #endif
       break;
     case SYSTEM_EVENT_STA_DISCONNECTED:
       digitalWrite(LED_BUILTIN, HIGH);
-#ifdef DEBUG
+#if DEBUG
       Serial.println("Disconnected from Wi-Fi!");
 #endif
       needReconnect = true;

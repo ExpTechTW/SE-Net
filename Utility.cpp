@@ -38,7 +38,7 @@ void createAndSendJsonData() {
   globalDocData["md5"] = computeMD5(md5.c_str());
   serializeJson(globalDocData, dataToSend);
 
-  mqttDataLast = dataToSend.c_str();
+  const char* mqttDataLast = dataToSend.c_str();
   mqttClient.publish(mqtt_topic, mqttDataLast, true);
   backupMqttClient.publish(mqtt_topic, mqttDataLast, true);
 
