@@ -37,7 +37,7 @@ StaticJsonDocument<2048> globalDocServer;
 String Token = "", ssid2 = "", pass2 = "";
 
 void initialize() {
-  setCpuFrequencyMhz(200);
+  setCpuFrequencyMhz(240);
   for (int i = 0; i < 17; i = i + 8) chipId |= ((ESP.getEfuseMac() >> (40 - i)) & 0xff) << i;
   NVS.begin();
   Serial.begin(115200);
@@ -74,7 +74,14 @@ void setup() {
 
 void loop() {
   esp_task_wdt_reset();
-  if (needReconnect) connectToWiFi();
+  if (WiFi.status() != WL_CONNECTED) {
+    needReconnect = true;
+    digitalWrite(LED_BUILTIN, HIGH);
+    connectToWiFi();
+  } else {
+    needReconnect = false;
+    digitalWrite(LED_BUILTIN, LOW);
+  }
   if (readMPUFlag) readMPU();
   if (millis() - time_local > 150000) abort();
 }
