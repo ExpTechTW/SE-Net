@@ -74,17 +74,24 @@ void setup() {
 
 void loop() {
   esp_task_wdt_reset();
-  if (millis() - time_local > 65000) abort();
-  if (readMPUFlag) readMPU();
-  if (millis() - last_check_wifi > 5000) {
-    last_check_wifi = millis();
-    if (WiFi.status() != WL_CONNECTED) {
-      needReconnect = true;
-      digitalWrite(LED_BUILTIN, HIGH);
-      connectToWiFi();
-    } else {
-      needReconnect = false;
-      digitalWrite(LED_BUILTIN, LOW);
+  int64_t time_now = millis();
+  if (time_now < 15000) {
+    sensors_event_t a, g, temp;
+    mpu.getEvent(&a, &g, &temp);
+    delay(100);
+  } else {
+    if (time_now - time_local > 65000) abort();
+    if (readMPUFlag) readMPU();
+    if (time_now - last_check_wifi > 5000) {
+      last_check_wifi = time_now;
+      if (WiFi.status() != WL_CONNECTED) {
+        needReconnect = true;
+        digitalWrite(LED_BUILTIN, HIGH);
+        connectToWiFi();
+      } else {
+        needReconnect = false;
+        digitalWrite(LED_BUILTIN, LOW);
+      }
     }
   }
 }
