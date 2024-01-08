@@ -28,7 +28,7 @@ float *currentX = xData1, *currentY = yData1, *currentZ = zData1;
 float AvgX, AvgY, AvgZ = 0;
 
 int64_t timestamp1 = 0, timestamp2 = 0, *currentTimestamp = &timestamp1;
-int64_t time_ntp = 0, time_local = 0, lastMillis = 0, lastStatus = 0, overflowOffset = 0;
+int64_t time_ntp = 0, time_local = 0, lastMillis = 0, lastStatus = 0, overflowOffset = 0, last_check_wifi = 0;
 
 uint32_t chipId = 0;
 
@@ -74,14 +74,17 @@ void setup() {
 
 void loop() {
   esp_task_wdt_reset();
-  if (WiFi.status() != WL_CONNECTED) {
-    needReconnect = true;
-    digitalWrite(LED_BUILTIN, HIGH);
-    connectToWiFi();
-  } else {
-    needReconnect = false;
-    digitalWrite(LED_BUILTIN, LOW);
-  }
+  if (millis() - time_local > 65000) abort();
   if (readMPUFlag) readMPU();
-  if (millis() - time_local > 150000) abort();
+  if (millis() - last_check_wifi > 5000) {
+    last_check_wifi = millis();
+    if (WiFi.status() != WL_CONNECTED) {
+      needReconnect = true;
+      digitalWrite(LED_BUILTIN, HIGH);
+      connectToWiFi();
+    } else {
+      needReconnect = false;
+      digitalWrite(LED_BUILTIN, LOW);
+    }
+  }
 }
