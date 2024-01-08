@@ -25,6 +25,12 @@ void readMPU() {
   currentY[currentIndex] = a.acceleration.y * 100 - AvgY;
   currentZ[currentIndex] = a.acceleration.z * 100 - AvgZ;
 
+  Serial.print(currentX[currentIndex]);
+  Serial.print(" ");
+  Serial.print(currentY[currentIndex]);
+  Serial.print(" ");
+  Serial.println(currentZ[currentIndex]); 
+
   currentIndex++;
 
   if (currentIndex == DATA_SIZE) xSemaphoreGive(dataReady);
