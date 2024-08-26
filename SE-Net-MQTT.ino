@@ -61,6 +61,8 @@ void initialize() {
   timerAlarmEnable(timer);
   xTaskCreate(MqttTask, "MqttTask", 10000, NULL, 1, NULL);
   xTaskCreate(backupMqttTask, "BackupMqttTask", 10000, NULL, 1, NULL);
+  xTaskCreate(Task, "Task", 10000, NULL, 1, NULL);
+  xTaskCreate(Task_2, "Task_2", 10000, NULL, 2, NULL);
   dataReady = xSemaphoreCreateBinary();
   xTaskCreate(sendDataTask, "SendDataTask", 40000, NULL, 2, NULL);
   esp_task_wdt_init(10, true);
@@ -72,17 +74,30 @@ void setup() {
   initialize();
 }
 
+void Task(void* parameter) {
+  for (;;) {
+    if (millis() - time_local > 65000) abort();
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
+  }
+}
+
+void Task_2(void* parameter) {
+  for (;;) {
+    if (millis() - time_local > 65000) abort();
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
+  }
+}
+
 void loop() {
   esp_task_wdt_reset();
   if (WiFi.status() != WL_CONNECTED) {
     needReconnect = true;
     digitalWrite(LED_BUILTIN, HIGH);
     connectToWiFi();
-    delay(1000);
   } else {
     needReconnect = false;
     digitalWrite(LED_BUILTIN, LOW);
-    if (readMPUFlag) readMPU();
   }
+  if (readMPUFlag) readMPU();
   if (millis() - time_local > 65000) abort();
 }

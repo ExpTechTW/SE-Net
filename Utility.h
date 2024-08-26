@@ -14,7 +14,7 @@
 
 extern SemaphoreHandle_t dataReady;
 
-extern volatile bool webSocketIsConnected, backupWebSocketIsConnected, readMPUFlag;
+extern volatile bool webSocketIsConnected, backupWebSocketIsConnected, readMPUFlag, needReconnect;
 extern volatile int currentIndex;
 
 extern PubSubClient mqttClient;
