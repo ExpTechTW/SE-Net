@@ -12,12 +12,12 @@ void sendDataTask(void* parameter) {
 }
 
 void debugPrintData() {
-#if DEBUG
+  // #if DEBUG
   // for (int i = 0; i < DATA_SIZE; i++) {
   //   Serial.printf("%0.2f %0.2f %0.2f %d %llu %llu %d\n",
   //                 currentX[i], currentY[i], currentZ[i], WiFi.status(), static_cast<unsigned long long>(time_local), static_cast<unsigned long long>(millis()), needReconnect ? 1 : 0);
   // }
-#endif
+  // #endif
 }
 
 void createAndSendJsonData() {
@@ -38,9 +38,7 @@ void createAndSendJsonData() {
   String dataToSend;
   serializeJson(globalDocData, md5);
   md5 = md5 + "-exptech-2023-11-01-" + Token;
-  Serial.println(md5);
   globalDocData["md5"] = computeMD5(md5.c_str());
-  Serial.println(computeMD5(md5.c_str()));
   serializeJson(globalDocData, dataToSend);
 
   const char* mqttDataLast = dataToSend.c_str();
