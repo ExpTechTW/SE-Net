@@ -16,8 +16,6 @@ void handle_ws(WStype_t type, uint8_t* payload, size_t length) {
         String receivedMessage = String((char*)payload).substring(0, length);
         DeserializationError error = deserializeJson(globalDocServer, receivedMessage);
 
-        Serial.println(receivedMessage);
-
         if (!error) {
           String type = globalDocServer["type"].as<String>();
           if (type.indexOf("ntp") != -1) {
