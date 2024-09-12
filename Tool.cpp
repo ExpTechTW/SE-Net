@@ -15,7 +15,11 @@ String computeMD5(const char *message) {
 
   hex_result.reserve(32);
 
-  for (int i = 0; i < 16; i++) hex_result += String(md5_result[i], HEX);
+  for (int i = 0; i < 16; i++) {
+    char hex[3];
+    sprintf(hex, "%02x", md5_result[i]);
+    hex_result += hex;
+  }
 
   hex_result.toLowerCase();
 

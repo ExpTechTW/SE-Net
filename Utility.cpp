@@ -34,16 +34,19 @@ void createAndSendJsonData() {
   globalDocData["id"] = chipId;
   globalDocData["time"] = *currentTimestamp;
 
-  String md5;
-  String dataToSend;
-  serializeJson(globalDocData, md5);
-  md5 = md5 + "-exptech-2023-11-01-" + Token;
-  globalDocData["md5"] = computeMD5(md5.c_str());
-  serializeJson(globalDocData, dataToSend);
+  String dataForMD5;
+  serializeJson(globalDocData, dataForMD5);
 
-  const char* mqttDataLast = dataToSend.c_str();
-  mqttClient.publish(mqtt_topic, mqttDataLast, true);
-  backupMqttClient.publish(mqtt_topic, mqttDataLast, true);
+  String md5Data = dataForMD5 + "-exptech-2023-11-01-" + Token;
+  String calculatedMD5 = computeMD5(md5Data.c_str());
+
+  globalDocData["md5"] = calculatedMD5;
+
+  String finalDataToSend;
+  serializeJson(globalDocData, finalDataToSend);
+
+  webSocket.sendTXT(finalDataToSend.c_str());
+  backup_webSocket.sendTXT(finalDataToSend.c_str());
 
   globalDocData.clear();
 }

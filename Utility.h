@@ -6,7 +6,7 @@
 
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#include <PubSubClient.h>
+#include <WebSocketsClient.h>
 #include <WiFi.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -14,11 +14,10 @@
 
 extern SemaphoreHandle_t dataReady;
 
-extern volatile bool webSocketIsConnected, backupWebSocketIsConnected, readMPUFlag, needReconnect;
 extern volatile int currentIndex;
 
-extern PubSubClient mqttClient;
-extern PubSubClient backupMqttClient;
+extern WebSocketsClient webSocket;
+extern WebSocketsClient backup_webSocket;
 
 extern StaticJsonDocument<4096> globalDocData;
 

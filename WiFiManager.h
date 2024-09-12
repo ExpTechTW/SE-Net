@@ -6,7 +6,6 @@
 #include <WiFi.h>
 #include <esp_task_wdt.h>
 
-extern volatile bool needReconnect;
 extern String ssid2, pass2;
 
 void connectToWiFi();
