@@ -35,7 +35,7 @@ StaticJsonDocument<2048> globalDocServer;
 String Token = "", ssid2 = "", pass2 = "";
 
 void initialize() {
-  setCpuFrequencyMhz(200);
+  setCpuFrequencyMhz(240);
   for (int i = 0; i < 17; i = i + 8) chipId |= ((ESP.getEfuseMac() >> (40 - i)) & 0xff) << i;
   NVS.begin();
   Serial.begin(115200);
@@ -59,10 +59,9 @@ void initialize() {
   timerAttachInterrupt(timer, &onTimer, true);
   timerAlarmWrite(timer, 50000, true);
   timerAlarmEnable(timer);
-  xTaskCreatePinnedToCore(Task, "Task", 1000, NULL, 3, NULL, 0);
-  xTaskCreatePinnedToCore(Task_2, "Task_2", 1000, NULL, 3, NULL, 1);
+  xTaskCreate(Task, "Task", 1000, NULL, 3, NULL);
   dataReady = xSemaphoreCreateBinary();
-  xTaskCreatePinnedToCore(sendDataTask, "SendDataTask", 40000, NULL, 1, NULL, 0);
+  xTaskCreate(sendDataTask, "SendDataTask", 40000, NULL, 1, NULL);
   esp_task_wdt_init(10, true);
   esp_task_wdt_add(NULL);
   WiFi.onEvent(WiFiEvent);
@@ -73,13 +72,6 @@ void setup() {
 }
 
 void Task(void* parameter) {
-  for (;;) {
-    if (millis() - time_local > 65000) abort();
-    vTaskDelay(1000 / portTICK_PERIOD_MS);
-  }
-}
-
-void Task_2(void* parameter) {
   for (;;) {
     if (millis() - time_local > 65000) abort();
     vTaskDelay(1000 / portTICK_PERIOD_MS);

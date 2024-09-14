@@ -4,6 +4,7 @@
 #include "Config.h"
 #include "Tool.h"
 
+#include <esp_task_wdt.h>
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <ArduinoNvs.h>

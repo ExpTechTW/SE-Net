@@ -16,6 +16,8 @@ void handle_ws(WStype_t type, uint8_t* payload, size_t length) {
         String receivedMessage = String((char*)payload).substring(0, length);
         DeserializationError error = deserializeJson(globalDocServer, receivedMessage);
 
+        Serial.println(receivedMessage);
+
         if (!error) {
           String type = globalDocServer["type"].as<String>();
           if (type.indexOf("ntp") != -1) {
@@ -23,6 +25,7 @@ void handle_ws(WStype_t type, uint8_t* payload, size_t length) {
             time_local = millis();
             status();
           } else if (type == "ota") {
+            esp_task_wdt_delete(NULL);
             handleOTAUpdate(globalDocServer["url"].as<String>());
           } else if (type == "wifi") {
             NVS.setString("ssid", globalDocServer["ssid"].as<String>());
